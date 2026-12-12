@@ -1,0 +1,1338 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for Summer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #dba8b5;
+  --rose: #bd8293;
+  --light: #f5e5e5;
+  --cream: #fffaf4;
+  --brown: #705b55;
+  --muted: #a48c83;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: #f3e2e2;
+  background-image:
+    linear-gradient(90deg,rgba(219,168,181,.17) 50%,transparent 50%),
+    linear-gradient(rgba(219,168,181,.17) 50%,transparent 50%);
+  background-size: 42px 42px;
+  animation: plaid 12s linear infinite;
+  color: var(--brown);
+  font-family: 'Nunito', sans-serif;
+}
+
+@keyframes plaid {
+  to { background-position: 42px 42px; }
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--rose);
+  opacity: .55;
+  animation: float 6s ease-in-out infinite;
+}
+
+.f1 { top: 12%; left: 4%; font-size: 25px; }
+.f2 { top: 40%; right: 4%; font-size: 30px; animation-delay: 2s; }
+.f3 { bottom: 15%; left: 5%; font-size: 25px; animation-delay: 1s; }
+.f4 { bottom: 40%; right: 7%; font-size: 22px; animation-delay: 3s; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-17px) rotate(6deg); }
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  color: #c58c9c;
+  opacity: .55;
+  animation: rise linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* MONCHHICHI DECORATION */
+
+.monchichi {
+  position: relative;
+  width: 74px;
+  height: 88px;
+  margin: auto;
+  animation: plushFloat 4s ease-in-out infinite;
+}
+
+.monchichi .ear {
+  position: absolute;
+  top: 14px;
+  width: 25px;
+  height: 29px;
+  background: #a97855;
+  border-radius: 50%;
+  border: 3px solid #875b45;
+}
+
+.monchichi .ear.left { left: 0; }
+.monchichi .ear.right { right: 0; }
+
+.monchichi .face {
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  width: 50px;
+  height: 54px;
+  background: #a97855;
+  border-radius: 48% 48% 45% 45%;
+  border: 3px solid #875b45;
+  z-index: 2;
+}
+
+.monchichi .muzzle {
+  position: absolute;
+  width: 31px;
+  height: 23px;
+  background: #e9c5a5;
+  border-radius: 50%;
+  left: 6px;
+  bottom: 5px;
+}
+
+.monchichi .eyes {
+  position: absolute;
+  top: 19px;
+  left: 9px;
+  width: 5px;
+  height: 5px;
+  background: #48352f;
+  border-radius: 50%;
+  box-shadow: 20px 0 #48352f;
+}
+
+.monchichi .nose {
+  position: absolute;
+  top: 7px;
+  left: 13px;
+  width: 5px;
+  height: 4px;
+  border-radius: 50%;
+  background: #765044;
+}
+
+.monchichi .body {
+  position: absolute;
+  bottom: 0;
+  left: 17px;
+  width: 40px;
+  height: 32px;
+  background: #a97855;
+  border-radius: 45% 45% 35% 35%;
+}
+
+.monchichi .bib {
+  position: absolute;
+  bottom: 3px;
+  left: 8px;
+  width: 24px;
+  height: 15px;
+  background: #e9c5a5;
+  border-radius: 50%;
+}
+
+@keyframes plushFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+/* MAIN */
+
+.container {
+  width: min(920px, 94%);
+  margin: 35px auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(255,250,244,.96);
+  border: 1px solid white;
+  outline: 5px solid rgba(255,255,255,.45);
+  padding: 45px 20px;
+  text-align: center;
+  box-shadow: 3px 5px 15px rgba(130,90,90,.12);
+}
+
+.header-label {
+  font-family: 'Gaegu', cursive;
+  font-size: 23px;
+  letter-spacing: 2px;
+  color: var(--rose);
+}
+
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  color: #bd8392;
+  margin: 8px 0;
+}
+
+header p {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.header-decoration {
+  color: #c58b9b;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+nav button {
+  border: 1px solid #e8c7cd;
+  background: var(--cream);
+  padding: 10px 18px;
+  border-radius: 3px;
+  color: #99717a;
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+  background: #c994a2;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* PAPER */
+
+.paper {
+  background: var(--cream);
+  border: 1px solid white;
+  padding: clamp(20px, 5vw, 45px);
+  min-height: 540px;
+  box-shadow: 3px 5px 15px rgba(130,90,90,.1);
+  position: relative;
+}
+
+.tape {
+  position: absolute;
+  width: 85px;
+  height: 21px;
+  background: #e9c6c8;
+  opacity: .65;
+  top: -8px;
+  left: 12%;
+  transform: rotate(-5deg);
+}
+
+.tape.right {
+  left: auto;
+  right: 12%;
+  transform: rotate(5deg);
+}
+
+/* PAGES */
+
+.page {
+  display: none;
+  animation: appear .5s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title small {
+  color: var(--rose);
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+}
+
+.title h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 3.7rem);
+  color: #bd8293;
+  font-weight: 400;
+  margin: 3px 0;
+}
+
+.title p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* HOME */
+
+.intro {
+  background: #fff;
+  border: 1px solid #ead3d6;
+  padding: 27px;
+  text-align: center;
+  font-family: 'Gaegu', cursive;
+  font-size: 23px;
+  line-height: 1.65;
+  color: #826d67;
+}
+
+.intro strong { color: #b8798b; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ecd5d9;
+  padding: 22px;
+  transition: .3s;
+}
+
+.card:hover { transform: translateY(-4px); }
+
+.card h3 {
+  font-family: 'Gaegu', cursive;
+  font-size: 24px;
+  color: #b77e8e;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #887770;
+}
+
+/* ABOUT */
+
+.about-box {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.portrait {
+  background: white;
+  padding: 9px 9px 27px;
+  box-shadow: 2px 4px 9px #dfc9cb;
+  transform: rotate(-3deg);
+}
+
+.portrait img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.about-text h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #bd8293;
+}
+
+.about-text p {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  line-height: 1.6;
+  margin-top: 10px;
+  white-space: pre-line;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tag {
+  background: #f6e7e8;
+  color: #a2717c;
+  border: 1px solid #e8cbd0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* REASONS */
+
+.reason {
+  background: white;
+  border-left: 3px solid #d6a4b0;
+  padding: 18px 21px;
+  margin: 15px 0;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #806c66;
+}
+
+.reason strong { color: #b8798b; }
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.gallery figure {
+  background: white;
+  padding: 9px 9px 24px;
+  box-shadow: 2px 4px 9px #dfc9cb;
+  transition: .3s;
+}
+
+.gallery figure:nth-child(odd) { transform: rotate(-2deg); }
+.gallery figure:nth-child(even) { transform: rotate(2deg); }
+
+.gallery figure:hover {
+  transform: scale(1.05) rotate(0);
+  z-index: 3;
+}
+
+.gallery img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  text-align: center;
+  padding-top: 8px;
+  font-family: 'Gaegu', cursive;
+  color: #aa7785;
+  font-size: 20px;
+}
+
+/* MUSIC */
+
+.music-box {
+  text-align: center;
+  background: #f9edef;
+  padding: 30px 18px;
+  border: 1px solid #e8cbd0;
+}
+
+.cd {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 15px auto 25px;
+  background:
+    repeating-radial-gradient(circle,
+      #e7d1d4 0px,
+      #f6e7e9 4px,
+      #d4abb5 5px,
+      #f5dce2 8px);
+  box-shadow: 3px 5px 12px #c9afb3;
+  display: grid;
+  place-items: center;
+  animation: spin 9s linear infinite;
+}
+
+.cd-center {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #f9edef;
+  background: #dba8b5;
+}
+
+.cd-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.music-box h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 33px;
+  color: #b77c8c;
+  font-weight: 400;
+}
+
+.music-box p {
+  font-family: 'Gaegu', cursive;
+  font-size: 21px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.music-box a {
+  color: #ae7788;
+  text-decoration: none;
+  border-bottom: 1px solid #cfa3ad;
+}
+
+/* TWO LETTERS */
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.letter-card {
+  background: #fff;
+  border: 1px solid #ecd5d9;
+  padding: 25px 12px;
+  text-align: center;
+}
+
+.letter-label {
+  font-family: 'Gaegu', cursive;
+  font-size: 21px;
+  color: #b77d8d;
+  margin-bottom: 20px;
+}
+
+/* ENVELOPES */
+
+.envelope {
+  width: min(220px, 100%);
+  height: 145px;
+  position: relative;
+  cursor: pointer;
+  background: #d9a5ae;
+  border-radius: 3px;
+  box-shadow: 0 8px 16px #ddc0c3;
+  transition: .4s;
+  margin: auto;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #e9c1c8;
+  clip-path: polygon(0 0,50% 58%,100% 0);
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 5;
+}
+
+.envelope:after {
+  content: "✧";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 42px;
+  color: white;
+  z-index: 6;
+}
+
+.envelope .front {
+  position: absolute;
+  inset: 0;
+  background: #d39ba7;
+  clip-path: polygon(0 100%,50% 43%,100% 100%);
+  z-index: 4;
+}
+
+.envelope .back {
+  position: absolute;
+  inset: 0;
+  background: #f0d3d7;
+  z-index: 1;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open {
+  transform: translateY(12px);
+}
+
+.click-hint {
+  margin-top: 20px;
+  font-family: 'Gaegu', cursive;
+  font-size: 20px;
+  color: #b77d8d;
+  text-align: center;
+}
+
+/* LETTER CONTENT */
+
+.letter-content {
+  display: none;
+  background: #fff;
+  padding: 30px 22px;
+  margin-top: 25px;
+  border: 1px solid #e7c9ce;
+  animation: appear .7s ease;
+}
+
+.letter-content.show {
+  display: block;
+}
+
+.letter-content h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #b77d8d;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* POEM STANZAS */
+
+.poem-stanza {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  line-height: 1.8;
+  text-align: center;
+  color: #806d67;
+  white-space: pre-line;
+  margin-bottom: 22px;
+}
+
+.poem-stanza .initial {
+  color: #b77d8d;
+  font-weight: 700;
+  font-size: 1.25em;
+}
+
+.letter-content p {
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  line-height: 1.8;
+  white-space: pre-line;
+  text-align: center;
+  color: #806d67;
+}
+
+.letter-signature {
+  text-align: right;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  color: #b77d8d;
+  margin: 25px 12px 0;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--cream);
+  border: 1px solid white;
+  margin-top: 22px;
+  padding: 22px;
+  text-align: center;
+  color: #a77b84;
+  font-family: 'Gaegu', cursive;
+  font-size: 21px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .container {
+    width: 96%;
+    margin: 15px auto;
+  }
+
+  header { padding: 30px 12px; }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .about-box { grid-template-columns: 1fr; }
+
+  .portrait {
+    width: 190px;
+    margin: auto;
+  }
+
+  .gallery { grid-template-columns: repeat(2,1fr); }
+
+  .gallery img { height: 145px; }
+
+  .paper { padding: 20px 14px; }
+
+  nav { gap: 7px; }
+
+  nav button {
+    padding: 8px 12px;
+    font-size: 18px;
+  }
+}
+
+@media(max-width:550px) {
+  .letters-grid { grid-template-columns: 1fr; }
+
+  .letter-card .envelope {
+    width: 240px;
+    height: 160px;
+  }
+
+  .letter-content { padding: 25px 15px; }
+
+  .letter-content p { font-size: 21px; }
+
+  .poem-stanza { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="floating f1">✧</div>
+<div class="floating f2">♡</div>
+<div class="floating f3">✿</div>
+<div class="floating f4">୨୧</div>
+
+<div class="container">
+
+<header>
+  <div class="header-label">a small page for someone</div>
+  <h1>Dear Summer</h1>
+  <p>a little collection of things about you</p>
+  <div class="header-decoration">— ✧ —</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">home</button>
+  <button onclick="showPage('about',this)">about</button>
+  <button onclick="showPage('reasons',this)">little things</button>
+  <button onclick="showPage('photos',this)">gallery</button>
+  <button onclick="showPage('music',this)">music</button>
+  <button onclick="showPage('letter',this)">letters</button>
+</nav>
+
+<main class="paper">
+
+<div class="tape"></div>
+<div class="tape right"></div>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+  <div class="title">
+    <small>01 — a little introduction</small>
+    <h2>For Summer</h2>
+    <p>nothing too serious, just something I wanted to make.</p>
+  </div>
+
+  <div class="intro">
+    I wanted to make something that was a little more personal
+    than just saying these things out loud.
+
+    <br><br>
+
+    So, this is basically a small collection of things
+    that remind me of you, things I've noticed, and
+    a few things I never really got around to saying.
+
+    <br><br>
+
+    Anyway, I hope you like it.
+    <br>
+    <strong>It's all yours.</strong>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <h3>01 / the person</h3>
+      <p>Summer. Her laugh, her personality, and all the little things that make her who she is.</p>
+    </article>
+
+    <article class="card">
+      <h3>02 / the details</h3>
+      <p>Matcha, Monchhichi, music, and the things she can talk about for hours.</p>
+    </article>
+
+    <article class="card">
+      <h3>03 / the reason</h3>
+      <p>Sometimes someone just becomes a favorite person without you really planning it.</p>
+    </article>
+
+    <article class="card">
+      <h3>04 / a small reminder</h3>
+      <p>This website exists because I wanted to make something specifically for you.</p>
+    </article>
+
+  </div>
+
+  <div style="margin-top:30px;text-align:center">
+
+    <div class="monchichi">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="face">
+        <div class="eyes"></div>
+        <div class="muzzle">
+          <div class="nose"></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="bib"></div>
+      </div>
+    </div>
+
+    <p style="font-family:'Gaegu';font-size:20px;color:#ae8290">
+      a little friend for your little corner
+    </p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+
+  <div class="title">
+    <small>02 — the main subject</small>
+    <h2>About Summer</h2>
+    <p>a few things worth mentioning</p>
+  </div>
+
+  <div class="about-box">
+
+    <div class="portrait">
+      <img src="img/summer1.jpg" alt="Summer">
+    </div>
+
+    <div class="about-text">
+      <h3>It's you, obviously.</h3>
+
+      <p>
+I like your laugh, your personality, and the way you get excited about the things you love.
+
+There are a lot of little things about you that I notice, even if I don't always say them.
+
+And I think that's what makes you, you.
+      </p>
+
+      <div class="tags">
+        <span class="tag">matcha lover</span>
+        <span class="tag">Monchhichi</span>
+        <span class="tag">Olivia Dean</span>
+        <span class="tag">kulitness</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reason">
+    <strong>01 — Her laugh</strong><br>
+    Probably one of my favorite sounds. It's hard not to smile when you're laughing.
+  </div>
+
+  <div class="reason">
+    <strong>02 — Her interests</strong><br>
+    The matcha, the Monchhichis, and all the random things she happens to love.
+  </div>
+
+  <div class="reason">
+    <strong>03 — Her personality</strong><br>
+    The little habits, the random moments, and just the way she is.
+  </div>
+
+</section>
+
+<!-- LITTLE THINGS -->
+
+<section class="page" id="reasons">
+
+  <div class="title">
+    <small>03 — things I've noticed</small>
+    <h2>The Little Things</h2>
+    <p>not necessarily in any particular order</p>
+  </div>
+
+  <div class="reason">
+    <strong>01.</strong> Your laugh. I don't think you realize how contagious it is.
+  </div>
+
+  <div class="reason">
+    <strong>02.</strong> How palagi moko pinapakyuhan.
+  </div>
+
+  <div class="reason">
+    <strong>03.</strong> Your love for matcha. It really is a personality trait at this point.
+  </div>
+
+  <div class="reason">
+    <strong>04.</strong> Your Monchhichi collection and how much you like them.
+  </div>
+
+  <div class="reason">
+    <strong>05.</strong> Your kulitness. You somehow make random moments entertaining.
+  </div>
+
+  <div class="reason">
+    <strong>06.</strong> The small things you do without even realizing someone notices.
+  </div>
+
+  <div class="reason">
+    <strong>07.</strong> Honestly, just being around you.
+  </div>
+
+  <div class="intro" style="margin-top:25px">
+    I could probably keep adding to this list.
+    <br>
+    But I think you get the idea.
+  </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="page" id="photos">
+
+  <div class="title">
+    <small>04 — little snapshots</small>
+    <h2>The Gallery</h2>
+    <p>a few pictures that deserve their own space</p>
+  </div>
+
+  <div class="gallery">
+
+    <figure>
+      <img src="img/summer2.jpg" alt="Summer 1">
+      <figcaption>summer</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/summer3.jpg" alt="Summer 2">
+      <figcaption>us</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/summer4.jpg" alt="Summer 3">
+      <figcaption>another favorite</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/summer5.jpg" alt="Summer 4">
+      <figcaption>this one</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/summer6.jpg" alt="Summer 5">
+      <figcaption>always nag papakyu</figcaption>
+    </figure>
+
+    <figure>
+      <img src="img/summer7.jpg" alt="Summer 6">
+      <figcaption>one to keep</figcaption>
+    </figure>
+
+  </div>
+
+  <div class="intro" style="margin-top:30px">
+    Some pictures just make you stop and look for a little longer.
+  </div>
+
+</section>
+
+<!-- MUSIC -->
+
+<section class="page" id="music">
+
+  <div class="title">
+    <small>05 — on repeat</small>
+    <h2>Olivia Dean</h2>
+    <p>a little space for her favorite music</p>
+  </div>
+
+  <div class="music-box">
+
+    <div class="cd">
+      <div class="cd-center">
+        <img src="img/oliviadean.jpg" alt="Olivia Dean album cover">
+      </div>
+    </div>
+
+    <h3>For the Olivia Dean girl</h3>
+
+    <p>
+      I may not be perfect, but you're pretty close
+      to perfect in my eyes.
+
+      <br><br>
+
+      And as Olivia Dean would put it,
+      it isn't perfect, but it might be.
+
+      <br><br>
+
+      Maybe that's what makes it special.
+
+      <br><br>
+
+      <strong>It Isn't Perfect But It Might Be - </strong>
+      <span>To make a mess of it, then make the best of it</span>
+    </p>
+
+    <p style="margin-top:20px">
+      <a href="https://open.spotify.com/artist/00x1fYSGhdqScXBRpSj3DW"
+      target="_blank" rel="noopener">
+        Olivia Dean on Spotify
+      </a>
+    </p>
+
+  </div>
+
+</section>
+
+<!-- LETTERS -->
+
+<section class="page" id="letter">
+
+  <div class="title">
+    <small>06 — a little something</small>
+    <h2>Two Little Letters</h2>
+    <p>there are two things I wanted you to read</p>
+  </div>
+
+  <div class="letters-grid">
+
+    <!-- POEM ENVELOPE -->
+
+    <div class="letter-card">
+
+      <p class="letter-label">01 / a little poem</p>
+
+      <div class="envelope" id="poemEnvelope"
+           onclick="openNote('poem')">
+        <div class="back"></div>
+        <div class="front"></div>
+      </div>
+
+      <p class="click-hint" id="poemHint">
+        a piece of summer
+      </p>
+
+    </div>
+
+    <!-- CONFESSION ENVELOPE -->
+
+    <div class="letter-card">
+
+      <p class="letter-label">02 / something personal</p>
+
+      <div class="envelope" id="confessionEnvelope"
+           onclick="openNote('confession')">
+        <div class="back"></div>
+        <div class="front"></div>
+      </div>
+
+      <p class="click-hint" id="confessionHint">
+        something I wanted to say
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- POEM -->
+
+  <div class="letter-content" id="poemContent">
+
+    <h3>Pieces of My Summer</h3>
+
+    <div class="poem-stanza">
+      <span class="initial">S</span>oft as the morning sun, you came into my days,
+And somehow, everything felt warmer in your gaze.
+The breeze would dance a little lighter in the air,
+And I found myself wishing you'd always be there.
+    </div>
+
+    <div class="poem-stanza">
+      <span class="initial">U</span>nderneath the afternoon sky,
+I found a thousand reasons to smile.
+You made the simplest moments shine,
+Without even knowing you were on my mind.
+    </div>
+
+    <div class="poem-stanza">
+      <span class="initial">M</span>elting popsicles beneath the summer heat,
+Cold soda, silly jokes, and memories bittersweet.
+Perhaps they meant so little at the time,
+But somehow, I kept every moment in mind.
+    </div>
+
+    <div class="poem-stanza">
+      <span class="initial">M</span>aybe that's why the days felt longer when you were near,
+As if the world grew softer whenever you appeared.
+I never asked the season to remain,
+But I'd gladly live those days with you again.
+    </div>
+
+    <div class="poem-stanza">
+      <span class="initial">E</span>ven now, I wonder if you ever knew,
+How ordinary days became something new.
+Maybe it was only the sun above,
+Or maybe I was simply learning how it feels to love.
+    </div>
+
+    <div class="poem-stanza">
+      <span class="initial">R</span>ight before the summer fades away,
+There's something I've been meaning to say.
+If these days are all we're meant to keep,
+Then you're a little piece of summer I'll always carry with me.
+    </div>
+
+    <div class="letter-signature">— c.c.</div>
+
+  </div>
+
+  <!-- CONFESSION -->
+
+  <div class="letter-content" id="confessionContent">
+
+    <h3>Something I Wanted You to Know</h3>
+
+    <p>
+I don't really know how to put this into words,
+but I wanted to be honest with you.
+
+I like talking to you.
+I like hearing about your day,
+and I like all the little things
+that make you who you are.
+
+I think you're genuinely someone special,
+and somewhere along the way,
+I started liking you as more than just a friend.
+
+I'm not expecting anything from this.
+I just didn't want to keep it to myself forever.
+
+So, Summer,
+
+I have a crush on you.
+
+That's the confession.
+    </p>
+
+    <div class="letter-signature">— c.c.</div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  a little website made for Summer.
+  <br>
+  <span style="font-size:17px">— c.c.</span>
+</footer>
+
+</div>
+
+<script>
+
+/* NAVIGATION */
+
+function showPage(id,button) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+/* FLOATING DECORATIONS */
+
+const particleBox = document.getElementById('particles');
+
+function createParticle() {
+
+  const particle = document.createElement('span');
+
+  particle.className = 'particle';
+
+  const symbols = ['✧','♡','✿','·'];
+
+  particle.textContent =
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+  particle.style.left = Math.random()*100 + 'vw';
+
+  particle.style.fontSize =
+    (12+Math.random()*14) + 'px';
+
+  particle.style.animationDuration =
+    (8+Math.random()*7) + 's';
+
+  particleBox.appendChild(particle);
+
+  setTimeout(() => particle.remove(),15000);
+
+}
+
+setInterval(createParticle,900);
+
+/* TWO INDEPENDENT LETTERS */
+
+function openNote(type) {
+
+  const poem = document.getElementById('poemContent');
+  const confession = document.getElementById('confessionContent');
+
+  const poemEnvelope = document.getElementById('poemEnvelope');
+  const confessionEnvelope = document.getElementById('confessionEnvelope');
+
+  poem.classList.remove('show');
+  confession.classList.remove('show');
+
+  poemEnvelope.classList.remove('open');
+  confessionEnvelope.classList.remove('open');
+
+  if (type === 'poem') {
+
+    poemEnvelope.classList.add('open');
+
+    document.getElementById('poemHint').textContent =
+      'you opened this one';
+
+    setTimeout(() => {
+
+      poem.classList.add('show');
+
+      poem.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    },650);
+
+  }
+
+  if (type === 'confession') {
+
+    confessionEnvelope.classList.add('open');
+
+    document.getElementById('confessionHint').textContent =
+      'here goes nothing';
+
+    setTimeout(() => {
+
+      confession.classList.add('show');
+
+      confession.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+
+    },650);
+
+  }
+
+}
+
+/* BROWSER TAB */
+
+const titles = [
+  'for Summer',
+  'a little something',
+  'dear Summer',
+  '06 — two little letters'
+];
+
+let titleIndex = 0;
+
+setInterval(() => {
+
+  document.title = titles[titleIndex];
+
+  titleIndex = (titleIndex+1)%titles.length;
+
+},3500);
+
+</script>
+
+</body>
+</html>
